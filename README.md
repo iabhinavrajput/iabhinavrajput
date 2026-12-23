@@ -15,7 +15,7 @@ I build the path from a commit to a running app: tested, scanned and signed imag
 |---|---|---|
 | **[Secure CI/CD pipeline](https://github.com/iabhinavrajput/hisaab-bolo/blob/main/docs/ci-pipeline.md)** | Tests on two kinds of storage, SonarQube and Trivy on every pull request. A critical vulnerability that has a fix blocks the merge. Images for Intel and ARM are signed with Cosign and carry an SBOM. | [![ci](https://github.com/iabhinavrajput/hisaab-bolo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/hisaab-bolo/actions/workflows/ci.yml) |
 | **[GitOps platform](https://github.com/iabhinavrajput/hisaab-bolo-platform)** | Helm and ArgoCD run dev, staging and production from Git, with canary releases that take themselves back. Terraform for a VPC, EKS and RDS on AWS is written and tested, but not applied yet. | [![checks](https://github.com/iabhinavrajput/hisaab-bolo-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/hisaab-bolo-platform/actions/workflows/checks.yml)<br>Runs on a local cluster; EKS is next |
-| **[Monitoring](https://github.com/iabhinavrajput/hisaab-bolo-monitoring)** | Prometheus and Grafana for every copy of the app. Alerts, logs and practised failures follow. | Building now |
+| **[Monitoring](https://github.com/iabhinavrajput/hisaab-bolo-monitoring)** | Metrics, logs and dashboards for every copy of the app, alerts in Slack with a runbook for each, load tests with k6, and failures made on purpose. | [![checks](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/actions/workflows/checks.yml)<br>Runs on a local cluster |
 
 ## What I measured
 
@@ -27,8 +27,10 @@ On a local three-node cluster, with traffic running the whole time:
 | A good version was released | Live in **23 s**, **0** of 1,876 requests failed |
 | A pod was deleted | **0** of 360 requests failed |
 | A machine was drained | **0** of 792 requests failed |
+| [A copy crashed](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/blob/main/incidents/2026-12-24-app-crashed.md) | **1** of 901 requests failed, two copies again after 4 s |
+| [The database stopped](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/blob/main/incidents/2026-12-24-database-stopped.md) | Requests failed until it was back; message in Slack after **62 s**, no saved entry was lost |
 
-The scripts that produced these numbers are in the [platform repository](https://github.com/iabhinavrajput/hisaab-bolo-platform/tree/main/scripts).
+The scripts that produced these numbers are in the [platform](https://github.com/iabhinavrajput/hisaab-bolo-platform/tree/main/scripts) and [monitoring](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/tree/main/scripts) repositories.
 
 ## Tools
 
@@ -57,6 +59,9 @@ The scripts that produced these numbers are in the [platform repository](https:/
 ![Python](https://img.shields.io/badge/Python-3776ab?style=flat-square&logo=python&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-c4421a?style=flat-square&logo=prometheus&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-b35900?style=flat-square&logo=grafana&logoColor=white)
+![Loki](https://img.shields.io/badge/Loki-8a5a00?style=flat-square)
+![Alloy](https://img.shields.io/badge/Alloy-a8431a?style=flat-square)
+![k6](https://img.shields.io/badge/k6-6a4fe0?style=flat-square&logo=k6&logoColor=white)
 
 The Terraform code for AWS covers VPC, EKS, RDS, IAM, S3 and Secrets Manager. It is tested, but not applied yet.
 
