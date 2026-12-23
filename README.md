@@ -34,11 +34,16 @@ The scripts that produced these numbers are in the [platform repository](https:/
 
 **Containers and Kubernetes**<br>
 ![Docker](https://img.shields.io/badge/Docker-2496ed?style=flat-square&logo=docker&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker%20Compose-1d63ed?style=flat-square&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326ce5?style=flat-square&logo=kubernetes&logoColor=white)
 ![Helm](https://img.shields.io/badge/Helm-0f1689?style=flat-square&logo=helm&logoColor=white)
+![Kustomize](https://img.shields.io/badge/Kustomize-2a5bb8?style=flat-square&logo=kubernetes&logoColor=white)
 ![Argo CD](https://img.shields.io/badge/Argo%20CD-c84c27?style=flat-square&logo=argo&logoColor=white)
+![Argo Rollouts](https://img.shields.io/badge/Argo%20Rollouts-c84c27?style=flat-square&logo=argo&logoColor=white)
+![kind](https://img.shields.io/badge/kind-326ce5?style=flat-square)
 
 **CI/CD and security**<br>
+![Git](https://img.shields.io/badge/Git-c9371c?style=flat-square&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088ff?style=flat-square&logo=githubactions&logoColor=white)
 ![SonarQube](https://img.shields.io/badge/SonarQube-126ed3?style=flat-square)
 ![Trivy](https://img.shields.io/badge/Trivy-1904da?style=flat-square&logo=trivy&logoColor=white)
@@ -49,16 +54,29 @@ The scripts that produced these numbers are in the [platform repository](https:/
 ![AWS](https://img.shields.io/badge/AWS-232f3e?style=flat-square)
 ![Linux](https://img.shields.io/badge/Linux-333333?style=flat-square&logo=linux&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-3e6b1f?style=flat-square&logo=gnubash&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776ab?style=flat-square&logo=python&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-c4421a?style=flat-square&logo=prometheus&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-b35900?style=flat-square&logo=grafana&logoColor=white)
 
-**Mobile and backend**<br>
+The Terraform code for AWS covers VPC, EKS, RDS, IAM, S3 and Secrets Manager. It is tested, but not applied yet.
+
+**Mobile**<br>
 ![Flutter](https://img.shields.io/badge/Flutter-02569b?style=flat-square&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0b5a8a?style=flat-square&logo=dart&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-b8410f?style=flat-square&logo=firebase&logoColor=white)
+![GetX](https://img.shields.io/badge/GetX-7a2fa8?style=flat-square)
+![BLoC](https://img.shields.io/badge/BLoC-0b6fa8?style=flat-square)
+
+**Backend and web**<br>
 ![Node.js](https://img.shields.io/badge/Node.js-3c7a35?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-333333?style=flat-square&logo=express&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092e20?style=flat-square&logo=django&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-2e7d32?style=flat-square&logo=mongodb&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket-555555?style=flat-square)
+![React](https://img.shields.io/badge/React-14708a?style=flat-square&logo=react&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-8a6d00?style=flat-square&logo=javascript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)
 
 ## Apps and backends
 
