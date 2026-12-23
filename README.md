@@ -9,13 +9,14 @@ I build the path from a commit to a running app: tested, scanned and signed imag
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square)](https://linkedin.com/in/iabhinavrajput)
 [![X](https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/iabhinavrajput)
 
-## One app, taken to production standard
+## Two apps, taken to production standard
 
 | Project | What it does | Status |
 |---|---|---|
 | **[Secure CI/CD pipeline](https://github.com/iabhinavrajput/hisaab-bolo/blob/main/docs/ci-pipeline.md)** | Tests on two kinds of storage, SonarQube and Trivy on every pull request. A critical vulnerability that has a fix blocks the merge. Images for Intel and ARM are signed with Cosign and carry an SBOM. | [![ci](https://github.com/iabhinavrajput/hisaab-bolo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/hisaab-bolo/actions/workflows/ci.yml) |
 | **[GitOps platform](https://github.com/iabhinavrajput/hisaab-bolo-platform)** | Helm and ArgoCD run dev, staging and production from Git, with canary releases that take themselves back. Terraform for a VPC, EKS and RDS on AWS is written and tested, but not applied yet. | [![checks](https://github.com/iabhinavrajput/hisaab-bolo-platform/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/hisaab-bolo-platform/actions/workflows/checks.yml)<br>Runs on a local cluster; EKS is next |
 | **[Monitoring](https://github.com/iabhinavrajput/hisaab-bolo-monitoring)** | Metrics, logs and dashboards for every copy of the app, alerts in Slack with a runbook for each, load tests with k6, and failures made on purpose. | [![checks](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/actions/workflows/checks.yml)<br>Runs on a local cluster |
+| **[Flutter mobile CI/CD](https://github.com/iabhinavrajput/flutter-mobile-cicd)** | Every pull request is formatted, analyzed, tested and built into an Android app. A merge to `main` signs the app and sends it to the testers through Firebase App Distribution. No Google key is stored in GitHub: only runs of `main` get access, for ten minutes. | [![ci](https://github.com/iabhinavrajput/flutter-mobile-cicd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/flutter-mobile-cicd/actions/workflows/ci.yml)<br>From merge to testers in under 7 minutes |
 
 ## What I measured
 
@@ -31,6 +32,8 @@ On a local three-node cluster, with traffic running the whole time:
 | [The database stopped](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/blob/main/incidents/2026-12-24-database-stopped.md) | Requests failed until it was back; message in Slack after **62 s**, no saved entry was lost |
 
 The scripts that produced these numbers are in the [platform](https://github.com/iabhinavrajput/hisaab-bolo-platform/tree/main/scripts) and [monitoring](https://github.com/iabhinavrajput/hisaab-bolo-monitoring/tree/main/scripts) repositories.
+
+The Flutter app, on GitHub's machines: from a merge to the testers in [**6 min 45 s**](https://github.com/iabhinavrajput/flutter-mobile-cicd/actions/runs/51429302920), with **13** tests on the way. The analyzer's findings went from 85 to **0**.
 
 ## Tools
 
@@ -50,6 +53,8 @@ The scripts that produced these numbers are in the [platform](https://github.com
 ![SonarQube](https://img.shields.io/badge/SonarQube-126ed3?style=flat-square)
 ![Trivy](https://img.shields.io/badge/Trivy-1904da?style=flat-square&logo=trivy&logoColor=white)
 ![Cosign](https://img.shields.io/badge/Cosign-4a3a8a?style=flat-square)
+![Firebase App Distribution](https://img.shields.io/badge/Firebase%20App%20Distribution-b8410f?style=flat-square&logo=firebase&logoColor=white)
+![Workload Identity Federation](https://img.shields.io/badge/Workload%20Identity%20Federation-1a66c9?style=flat-square&logo=googlecloud&logoColor=white)
 
 **Infrastructure and monitoring**<br>
 ![Terraform](https://img.shields.io/badge/Terraform-844fba?style=flat-square&logo=terraform&logoColor=white)
@@ -86,6 +91,6 @@ The Terraform code for AWS covers VPC, EKS, RDS, IAM, S3 and Secrets Manager. It
 ## Apps and backends
 
 - **[Voice-first wage register](https://github.com/iabhinavrajput/hisaab-bolo)**: the app that runs on the platform above. Node.js, Express, PostgreSQL, React.
-- **[Todo app](https://github.com/iabhinavrajput/todo_firebase)**: Flutter, GetX with MVVM, Firebase.
+- **[Todo app](https://github.com/iabhinavrajput/flutter-mobile-cicd)**: the app that goes through the mobile pipeline above. Flutter, GetX with MVVM, Firebase Authentication, Realtime Database and Storage.
 - **Realtime chat**: a Flutter [app](https://github.com/iabhinavrajput/chatapp-flutter-websocket) and its Node.js [server](https://github.com/iabhinavrajput/websocket-chatapp-server) over WebSocket.
 - **[Todo with a REST API](https://github.com/iabhinavrajput/todo_django)**: Python, Django REST Framework.
